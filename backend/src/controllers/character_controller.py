@@ -29,7 +29,7 @@ def validate_search(search: str) -> str:
     if len(search) > 50:
         raise ValueError("La búsqueda no puede exceder los 50 caracteres.")
 
-    if not match("^[a-zA-Z0-9 ]+$", search):
+    if not match(r"^[a-zA-Z0-9 .-]+$", search):
         raise ValueError("La búsqueda contiene caracteres no permitidos.")
 
     return search.strip()
