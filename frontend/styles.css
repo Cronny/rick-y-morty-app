@@ -111,13 +111,14 @@ h1 {
 .card-header h2 {
     margin: 0;
     font-family: "Cinzel", serif;
-    font-size: 1.15rem;
+    font-size: 1.8rem;
+    text-align: center;
 }
 
 .rarity-stars {
     min-height: 32px;
-    margin: 8px 12px 0;
-    text-align: center;
+    margin: 0px 0.5rem 0;
+    text-align: right;
     font-size: 2.4rem;
     letter-spacing: 0.16rem;
     color: #ffd84d;
