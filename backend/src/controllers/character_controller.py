@@ -62,6 +62,8 @@ def get_characters():
 
         for character in characters:
             character["rarity"] = calculate_rarity(character)
+            character["origin"] = character.get("origin", {}).get("name", "unknown")
+            character["location"] = character.get("location", {}).get("name", "unknown")
 
         return jsonify({"data": characters, "count": len(characters)}), 200
     except ValueError as ve:
