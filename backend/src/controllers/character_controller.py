@@ -22,7 +22,7 @@ def get_characters():
         return jsonify({"error": "TODO: implementar manejo de errores"}), 500
 
 
-def validate_search(search):
+def validate_search(search: str) -> str:
     if search == "":
         raise ValueError("La búsqueda no puede estar vacía.")
 
@@ -31,3 +31,5 @@ def validate_search(search):
 
     if not match("^[a-zA-Z0-9 ]+$", search):
         raise ValueError("La búsqueda contiene caracteres no permitidos.")
+
+    return search.strip()
