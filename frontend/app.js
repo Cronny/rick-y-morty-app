@@ -105,12 +105,18 @@ function renderCarousel() {
 
 function buildCardMarkup(character, modifierClass) {
     const rarityClass = `rarity-${(character.rarity || "common").toLowerCase()}`;
+    const rarityScore = Math.max(0, Number.parseInt(character.rarity_score, 10) || 0);
+    const stars = "★".repeat(rarityScore);
 
     return `
         <article class="character-card ${rarityClass} ${modifierClass}">
             <header class="card-header">
                 <h2>${character.name}</h2>
             </header>
+
+            <div class="rarity-stars" aria-label="Rareza ${rarityScore} de 13" title="Rareza: ${rarityScore}">
+                ${stars}
+            </div>
 
             <img src="${character.image}" alt="${character.name}">
 
