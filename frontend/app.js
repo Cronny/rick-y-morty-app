@@ -4,6 +4,9 @@ const loadingState = document.getElementById("loading-state");
 const errorState = document.getElementById("error-state");
 const charactersGrid = document.getElementById("characters-grid");
 
+let currentCharacters = [];
+let activeIndex = 0;
+
 
 async function fetchCharacters() {
     const query = searchInput.value.trim();
@@ -45,6 +48,79 @@ function renderCharacters(characters) {
         return;
     }
 
+    currentCharacters = characters;
+    activeIndex = 0;
+    renderCarousel();
+}
+
+
+function renderCarousel() {
+    const total = currentCharacters.length;
+
+    if (total === 0) {
+        charactersGrid.innerHTML = "<p class=\"state\">No se encontraron personajes.</p>";
+        return;
+    }
+
+    const previousIndex = (activeIndex - 1 + total) % total;
+    const nextIndex = (activeIndex + 1) % total;
+
+    const previousCard = currentCharacters[previousIndex];
+    const activeCard = currentCharacters[activeIndex];
+    const nextCard = currentCharacters[nextIndex];
+
+    charactersGrid.innerHTML = `
+        <section class="carousel-shell" aria-label="Carrusel de personajes">
+            <button type="button" class="nav-arrow nav-arrow-left" id="prev-card" aria-label="Personaje anterior">&#10094;</button>
+
+            <div class="card-track">
+                ${buildCardMarkup(previousCard, "preview preview-left")}
+                ${buildCardMarkup(activeCard, "active")}
+                ${buildCardMarkup(nextCard, "preview preview-right")}
+            </div>
+
+            <button type="button" class="nav-arrow nav-arrow-right" id="next-card" aria-label="Siguiente personaje">&#10095;</button>
+        </section>
+    `;
+
+    const prevButton = document.getElementById("prev-card");
+    const nextButton = document.getElementById("next-card");
+
+    prevButton.addEventListener("click", () => {
+        activeIndex = (activeIndex - 1 + total) % total;
+        renderCarousel();
+    });
+
+    nextButton.addEventListener("click", () => {
+        activeIndex = (activeIndex + 1) % total;
+        renderCarousel();
+    });
+
+    if (total === 1) {
+        prevButton.disabled = true;
+        nextButton.disabled = true;
+    }
+}
+
+
+function buildCardMarkup(character, modifierClass) {
+    const rarityClass = `rarity-${(character.rarity || "common").toLowerCase()}`;
+
+    return `
+        <article class="character-card ${rarityClass} ${modifierClass}">
+            <header class="card-header">
+                <h2>${character.name}</h2>
+            </header>
+
+            <img src="${character.image}" alt="${character.name}">
+
+            <section class="card-info">
+                <p><strong>Estado:</strong> ${character.status}</p>
+                <p><strong>Especie:</strong> ${character.species}</p>
+                <p><strong>Tipo:</strong> ${character.type || "Desconocido"}</p>
+            </section>
+        </article>
+    `;
 }
 
 

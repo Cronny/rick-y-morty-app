@@ -1,14 +1,24 @@
 body {
     margin: 0;
-    font-family: sans-serif;
-    background: #f5f5f5;
-    color: #222;
+    font-family: "Lucida Console", monospace;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(239, 213, 134, 0.2) 0%, transparent 35%),
+        radial-gradient(circle at 80% 20%, rgba(148, 92, 41, 0.2) 0%, transparent 30%),
+        linear-gradient(180deg, #1d150f 0%, #2e1f14 42%, #1a130e 100%);
+    color: #f7ead0;
+    min-height: 100vh;
 }
 
 .app {
     max-width: 960px;
     margin: 0 auto;
     padding: 24px;
+}
+
+h1 {
+    font-family: "Cinzel", serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
 .search-panel {
@@ -20,10 +30,18 @@ body {
 .search-panel input {
     flex: 1;
     padding: 10px;
+    border: 1px solid #b58b4d;
+    border-radius: 8px;
+    background: #f0dfb8;
 }
 
 .search-panel button {
     padding: 10px 16px;
+    border: 1px solid #dfc183;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #8a6235 0%, #6e4925 100%);
+    color: #f7ead0;
+    cursor: pointer;
 }
 
 .state {
@@ -31,11 +49,166 @@ body {
 }
 
 .error {
-    color: #b00020;
+    color: #ff9f9f;
 }
 
 .characters-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    margin-top: 24px;
+}
+
+.carousel-shell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     gap: 16px;
+}
+
+.card-track {
+    width: min(760px, 100%);
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.character-card {
+    width: 370px;
+    background: linear-gradient(180deg, #d6b06a 0%, #c08d44 35%, #8b5b2b 100%);
+    border: 8px solid #5d3b1f;
+    border-radius: 14px;
+    box-shadow: 0 18px 30px rgba(0, 0, 0, 0.45);
+    color: #2a1c10;
+    flex: 0 0 370px;
+    transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.character-card.rarity-common {
+    background: linear-gradient(180deg, #d5dce3 0%, #a9b2bc 38%, #7d8894 100%);
+}
+
+.character-card.rarity-uncommon {
+    background: linear-gradient(180deg, #cdeecb 0%, #7bc47a 38%, #3c8c52 100%);
+}
+
+.character-card.rarity-rare {
+    background: linear-gradient(180deg, #cddfff 0%, #7aa5ff 38%, #3f62d1 100%);
+}
+
+.character-card.rarity-legendary {
+    background: linear-gradient(180deg, #f9dcff 0%, #d490ff 36%, #8e36cc 70%, #4c1b73 100%);
+}
+
+.character-card.rarity-godlike {
+    background: linear-gradient(180deg, #ffe5b8 0%, #ffb74d 38%, #d67b00 100%);
+}
+
+.card-header {
+    padding: 12px 16px 8px;
+    border-bottom: 2px solid rgba(93, 59, 31, 0.4);
+}
+
+.card-header h2 {
+    margin: 0;
+    font-family: "Cinzel", serif;
+    font-size: 1.15rem;
+}
+
+.character-card img {
+    width: calc(100% - 24px);
+    margin: 12px;
+    border: 2px solid #5d3b1f;
+    border-radius: 8px;
+    display: block;
+}
+
+.card-info {
+    padding: 0 14px 14px;
+    font-size: 1rem;
+}
+
+.card-info p {
+    margin: 6px 0;
+}
+
+.character-card.active {
+    z-index: 2;
+    transform: scale(1);
+}
+
+.character-card.preview {
+    opacity: 0.55;
+    z-index: 1;
+    transform: scale(0.86);
+}
+
+.character-card.preview-left {
+    margin-right: -150px;
+    transform: translateX(-36%) scale(0.86);
+}
+
+.character-card.preview-right {
+    margin-left: -150px;
+    transform: translateX(36%) scale(0.86);
+}
+
+.nav-arrow {
+    border: 1px solid #dfc183;
+    border-radius: 999px;
+    width: 48px;
+    height: 48px;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: #f7ead0;
+    background: linear-gradient(180deg, #8a6235 0%, #6e4925 100%);
+    cursor: pointer;
+}
+
+.nav-arrow:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+@media (max-width: 800px) {
+    .carousel-shell {
+        gap: 8px;
+    }
+
+    .card-track {
+        min-height: 460px;
+    }
+
+    .character-card {
+        width: 280px;
+        flex-basis: 280px;
+    }
+
+    .character-card.preview-left {
+        margin-right: -190px;
+        transform: translateX(-45%) scale(0.8);
+    }
+
+    .character-card.preview-right {
+        margin-left: -190px;
+        transform: translateX(45%) scale(0.8);
+    }
+}
+
+@media (max-width: 520px) {
+    .carousel-shell {
+        flex-direction: column;
+    }
+
+    .card-track {
+        order: 1;
+        min-height: 420px;
+    }
+
+    .nav-arrow {
+        order: 2;
+    }
+
+    .character-card.preview {
+        display: none;
+    }
 }
