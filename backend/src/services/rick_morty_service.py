@@ -16,10 +16,11 @@ GODLIKE_CHARACTERS = {
 }
 
 
-def calculate_rarity(character):
+def calculate_rarity(character, score_only=False):
     if character.get("name") in GODLIKE_CHARACTERS:
-        return "godlike"
+        return "godlike" if not score_only else 13
 
+    # CALCULO DE RAREZA BASADO EN ESPECIE, TIPO, LOCACION Y STATUS
     score = 0
 
     species = character.get("species", "")
@@ -39,6 +40,10 @@ def calculate_rarity(character):
 
     if character.get("status") == "Dead":
         score += 1
+
+    # Si solo se quiere el score numérico, se devuelve directamente
+    if score_only:
+        return score
 
     if score <= 1:
         return "common"
@@ -66,6 +71,7 @@ def search_characters(search_term):
             "species": c["species"],
             "type": c["type"],
             "rarity": calculate_rarity(c),
+            "rarity_score": calculate_rarity(c, score_only=True),
             "origin": c["origin"],
             "location": c["location"],
             "image": c["image"],
