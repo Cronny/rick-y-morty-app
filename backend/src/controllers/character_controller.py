@@ -9,17 +9,17 @@ def get_characters():
     try:
         search = request.args.get("search", "")
 
-        try:
-            search = validate_search(search)
-        except ValueError as ve:
-            return jsonify({"error": str(ve)}), 400
+        search = validate_search(search)
 
         characters = search_characters(search)
 
-        return jsonify({"data": characters, "message": "TODO: implementar respuesta real"}), 200
-    except Exception:
-        # TODO: reemplazar por logging y manejo de errores real
-        return jsonify({"error": "TODO: implementar manejo de errores"}), 500
+        return jsonify({"data": characters}), 200
+    except ValueError as ve:
+        return jsonify({"error": str(ve)}), 400
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    finally:
+        print(f"Termino de busqueda erroneo: '{search}'")
 
 
 def validate_search(search: str) -> str:
