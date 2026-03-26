@@ -35,7 +35,7 @@ def calculate_rarity(character, score_only=False):
         score += 2
 
     location_name = character.get("location", {}).get("name", "")
-    if "Earth" not in location_name and location_name not in ("", "unknown"):
+    if "Earth" not in location_name and location_name not in ("", "Unknown"):
         score += 1
 
     if character.get("status") == "Dead":

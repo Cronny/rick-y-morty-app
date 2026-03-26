@@ -121,9 +121,9 @@ function buildCardMarkup(character, modifierClass) {
             <img src="${character.image}" alt="${character.name}">
 
             <section class="card-info">
-                <p><strong>Estado:</strong> ${character.status}</p>
-                <p><strong>Especie:</strong> ${character.species}</p>
-                <p><strong>Tipo:</strong> ${character.type || "Desconocido"}</p>
+                <p><strong>State:</strong> ${character.status}</p>
+                <p><strong>Species:</strong> ${character.species}</p>
+                <p><strong>Type:</strong> ${character.type || "?"}</p>
             </section>
         </article>
     `;
