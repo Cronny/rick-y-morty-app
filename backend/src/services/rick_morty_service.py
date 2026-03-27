@@ -38,6 +38,10 @@ def calculate_rarity(character, score_only=False):
     if "Earth" not in location_name and location_name not in ("", "Unknown"):
         score += 1
 
+    origin_name = character.get("origin", {}).get("name", "")
+    if "Earth" not in origin_name and origin_name not in ("", "Unknown"):
+        score += 1
+
     if character.get("status") == "Dead":
         score += 1
 
@@ -70,10 +74,10 @@ def search_characters(search_term):
             "status": c["status"],
             "species": c["species"],
             "type": c["type"],
-            "rarity": calculate_rarity(c),
-            "rarity_score": calculate_rarity(c, score_only=True),
             "origin": c["origin"],
             "location": c["location"],
+            "rarity": calculate_rarity(c),
+            "rarity_score": calculate_rarity(c, score_only=True),
             "image": c["image"],
         }
         for c in results
