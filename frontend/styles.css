@@ -80,7 +80,41 @@ h1 {
     box-shadow: 0 18px 30px rgba(0, 0, 0, 0.45);
     color: #2a1c10;
     flex: 0 0 370px;
-    transition: transform 0.35s ease, opacity 0.35s ease;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.35s ease, opacity 0.35s ease, box-shadow 0.35s ease;
+}
+
+.character-card::after {
+    content: "";
+    position: absolute;
+    inset: -12% auto -12% -52%;
+    width: 42%;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateX(-180%) rotate(18deg);
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.22) 45%,
+        rgba(255, 255, 255, 0.45) 55%,
+        rgba(255, 255, 255, 0) 100%
+    );
+}
+
+.character-card.active:hover::after {
+    opacity: 1;
+    animation: reflective-sheen 1s ease-out;
+}
+
+@keyframes reflective-sheen {
+    0% {
+        transform: translateX(-180%) rotate(18deg);
+    }
+
+    100% {
+        transform: translateX(420%) rotate(18deg);
+    }
 }
 
 .character-card.rarity-common {
