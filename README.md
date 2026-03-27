@@ -1,4 +1,4 @@
-# Rick y Morty App
+# Rick and Morty Cards App
 
 ## Como correr el desarrollo
 

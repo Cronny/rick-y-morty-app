@@ -18,17 +18,17 @@ def get_characters():
     except Exception as e:
         return jsonify({"error": str(e)}), 500
     finally:
-        print(f"Termino de busqueda: '{search}'")
+        print(f"Search completed: '{search}'")
 
 
 def validate_search(search: str) -> str:
     if search == "":
-        raise ValueError("La búsqueda no puede estar vacía.")
+        raise ValueError("The search term cannot be empty.")
 
     if len(search) > 50:
-        raise ValueError("La búsqueda no puede exceder los 50 caracteres.")
+        raise ValueError("The search term cannot exceed 50 characters.")
 
     if not match(r"^[a-zA-Z0-9 .-]+$", search):
-        raise ValueError("La búsqueda contiene caracteres no permitidos.")
+        raise ValueError("The search term contains invalid characters.")
 
     return search.strip()

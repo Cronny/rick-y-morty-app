@@ -12,7 +12,7 @@ async function fetchCharacters() {
     const query = searchInput.value.trim();
 
     if (!query) {
-        errorState.textContent = "Por favor ingresa un término de búsqueda.";
+        errorState.textContent = "Please enter a search term.";
         errorState.hidden = false;
         charactersGrid.innerHTML = "";
         return;
@@ -27,14 +27,14 @@ async function fetchCharacters() {
         const json = await response.json();
 
         if (!response.ok) {
-            errorState.textContent = json.error || "Error al obtener los personajes.";
+            errorState.textContent = json.error || "Error fetching characters.";
             errorState.hidden = false;
             return;
         }
 
         renderCharacters(json.data);
     } catch (error) {
-        errorState.textContent = "No se pudo conectar con el servidor.";
+        errorState.textContent = "Could not connect to the server.";
         errorState.hidden = false;
     } finally {
         loadingState.hidden = true;
@@ -44,7 +44,7 @@ async function fetchCharacters() {
 
 function renderCharacters(characters) {
     if (characters.length === 0) {
-        charactersGrid.innerHTML = "<p class=\"state\">No se encontraron personajes.</p>";
+        charactersGrid.innerHTML = "<p class=\"state\">No characters found.</p>";
         return;
     }
 
@@ -58,7 +58,7 @@ function renderCarousel() {
     const total = currentCharacters.length;
 
     if (total === 0) {
-        charactersGrid.innerHTML = "<p class=\"state\">No se encontraron personajes.</p>";
+        charactersGrid.innerHTML = "<p class=\"state\">No characters found.</p>";
         return;
     }
 
@@ -70,8 +70,8 @@ function renderCarousel() {
     const nextCard = currentCharacters[nextIndex];
 
     charactersGrid.innerHTML = `
-        <section class="carousel-shell" aria-label="Carrusel de personajes">
-            <button type="button" class="nav-arrow nav-arrow-left" id="prev-card" aria-label="Personaje anterior">&#10094;</button>
+        <section class="carousel-shell" aria-label="Character Carousel">
+            <button type="button" class="nav-arrow nav-arrow-left" id="prev-card" aria-label="Previous Character">&#10094;</button>
 
             <div class="card-track">
                 ${buildCardMarkup(previousCard, "preview preview-left")}
@@ -79,7 +79,7 @@ function renderCarousel() {
                 ${buildCardMarkup(nextCard, "preview preview-right")}
             </div>
 
-            <button type="button" class="nav-arrow nav-arrow-right" id="next-card" aria-label="Siguiente personaje">&#10095;</button>
+            <button type="button" class="nav-arrow nav-arrow-right" id="next-card" aria-label="Next Character">&#10095;</button>
         </section>
     `;
 
@@ -114,14 +114,14 @@ function buildCardMarkup(character, modifierClass) {
                 <h2>${character.name}</h2>
             </header>
 
-            <div class="rarity-stars" aria-label="Rareza ${rarityScore} de 13" title="Rareza: ${rarityScore}">
+            <div class="rarity-stars" aria-label="Rarity ${rarityScore} of 13" title="Rarity: ${rarityScore}">
                 ${stars}
             </div>
 
             <img src="${character.image}" alt="${character.name}">
 
             <section class="card-info">
-                <p><strong>State:</strong> ${character.status}</p>
+                <p><strong>Status:</strong> ${character.status}</p>
                 <p><strong>Species:</strong> ${character.species}</p>
                 <p><strong>Type:</strong> ${character.type || "?"}</p>
             </section>
