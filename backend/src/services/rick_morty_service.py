@@ -2,7 +2,7 @@ import requests
 
 RICK_MORTY_API = "https://rickandmortyapi.com/api/character"
 COMMON_SPECIES = {"Human", "Alien"}
-UNCOMMON_SPECIES = {"Humanoid", "Robot", "Animal", "unknown"}
+UNCOMMON_SPECIES = {"Humanoid", "Robot", "Animal", "Unknown"}
 RARE_SPECIES = {"Cronenberg", "Disease", "Mythological Creature", "Poopybutthole"}
 GODLIKE_CHARACTERS = {
     "Rick Sanchez",
