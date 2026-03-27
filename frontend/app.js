@@ -133,3 +133,9 @@ function buildCardMarkup(character, modifierClass) {
 searchButton.addEventListener("click", () => {
     fetchCharacters();
 });
+
+searchInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        fetchCharacters();
+    }
+});
