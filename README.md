@@ -70,6 +70,11 @@ la información en una tipo carta de TCG. En la pantalla se muestran 3 cartas
 a la vez (una principal y las dos adyacentes) y hay botones a los lados para poder
 ver la siguiente o anterior carta.
 
+### Script para obtener informacion especifica
+Para poder implementar la lógica de la rareza de las cartas tuve que saber las
+diferentes especies, tipos y locaciones que hay en la información de los
+personajes. Para esto desarrollé un script que me muestra listas con esos datos.
+
 ## Screenshots
 ![Busqueda exitosa](/ss/ss1.png "Caso exitoso")
 
