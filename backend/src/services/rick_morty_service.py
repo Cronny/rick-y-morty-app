@@ -1,4 +1,5 @@
 import requests
+from utils import cache
 
 RICK_MORTY_API = "https://rickandmortyapi.com/api/character"
 COMMON_SPECIES = {"Human", "Alien"}
@@ -59,6 +60,10 @@ def calculate_rarity(character, score_only=False):
 
 
 def search_characters(search_term):
+    cached = cache.get(search_term)
+    if cached is not None:
+        return cached
+
     response = requests.get(RICK_MORTY_API, params={"name": search_term}, timeout=5)
 
     if response.status_code == 404:
@@ -67,7 +72,7 @@ def search_characters(search_term):
     response.raise_for_status()
 
     results = response.json().get("results", [])
-    return [
+    res = [
         {
             "id": c["id"],
             "name": c["name"],
@@ -82,3 +87,5 @@ def search_characters(search_term):
         }
         for c in results
     ]
+    cache.set(search_term, res)
+    return res
